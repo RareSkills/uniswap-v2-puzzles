@@ -30,7 +30,7 @@ interface IUniswapV2Router {
      *     token: the usdc address
      *     amountTokenDesired: the amount of USDC to add as liquidity.
      *     amountTokenMin: bounds the extent to which the ETH/USDC price can go up before the transaction reverts. Must be <= amountUSDCDesired.
-     *     amountETHMin: bounds the extent to which the USDC/ETH price can go up before the transaction reverts. Must be <= amountETHDesired.
+     *     amountETHMin: bounds the extent to which the USDC/ETH price can go up before the transaction reverts. Must be <= msg.value.
      *     to: recipient address to receive the liquidity tokens.
      *     deadline: timestamp after which the transaction will revert.
      */
