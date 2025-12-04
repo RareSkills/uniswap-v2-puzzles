@@ -22,8 +22,12 @@ contract ArbitrageTest is Test {
         myMevBot = new MyMevBot(flashLenderPool, weth, usdc, usdt, router);
 
         // Deal 0xBeeb with some tokens
-        deal(usdt, address(0xBeeb), 3_000_000e6);
         deal(weth, address(0xBeeb), 10 ether);
+        
+        // USDT's non-standard ERC20 breaks Foundry's deal cheatcode
+        address usdtWhale = 0xF977814e90dA44bFA03b6295A0616a897441aceC;
+        vm.prank(usdtWhale);
+        IUniswapV2Pair(usdt).transfer(address(0xBeeb), 3_000_000e6);
 
         vm.startPrank(address(0xBeeb));
         IUniswapV2Pair(usdt).transfer(ETH_USDT_pool, 3_000_000e6);
