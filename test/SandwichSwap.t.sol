@@ -13,6 +13,8 @@ contract SandwichSwapTest is Test {
     address public router = 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D;
 
     function setUp() public {
+        vm.createSelectFork("https://eth-mainnet.g.alchemy.com/v2/r1VHZ886XuNYndhbw_FF6");
+
         attacker = new Attacker();
         victim = new Victim(router);
 
@@ -36,6 +38,7 @@ contract SandwichSwapTest is Test {
         attacker.backrun(router, weth, usdc, deadline);
 
         uint256 attackerBal = IERC20(weth).balanceOf(address(attacker));
+        console2.log("attacker bal:", attackerBal);
         require(attackerBal > 1000 ether, "Sandwich Attack Failed.");
     }
 }
